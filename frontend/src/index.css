@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: theme('colors.surface.light');
+    color: theme('colors.surface.textDark');
+    @apply font-sans antialiased min-h-screen transition-colors duration-200;
+  }
+  
+  .dark body {
+    background-color: theme('colors.surface.darkBg');
+    color: theme('colors.slate.200');
+  }
+  
+  /* Heading default weights */
+  h1, h2, h3, h4, h5, h6 {
+    color: theme('colors.surface.textDark');
+    @apply font-semibold tracking-tight;
+  }
+  
+  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+    color: theme('colors.white');
+  }
+}
+
+/* Premium scrollbar mapping */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 dark:bg-slate-800 rounded-full hover:bg-slate-300 dark:hover:bg-slate-700;
+}
+
+/* Premium Card Layout Token */
+.premium-card {
+  background-color: theme('colors.surface.card');
+  border: 1px solid theme('colors.surface.borderLight');
+  box-shadow: theme('boxShadow.md-premium');
+  @apply rounded-2xl;
+}
+
+.dark .premium-card {
+  background-color: theme('colors.surface.darkCard');
+  border-color: theme('colors.surface.borderDark');
+}
+
+.premium-card-hover {
+  @apply transition-all duration-200;
+}
+.premium-card-hover:hover {
+  box-shadow: theme('boxShadow.lg-premium');
+  border-color: rgba(39, 52, 105, 0.2);
+}
+.dark .premium-card-hover:hover {
+  border-color: theme('colors.slate.700');
+}
+
+/* Form Inputs styling */
+.premium-input {
+  background-color: theme('colors.white');
+  border: 1px solid theme('colors.surface.borderLight');
+  color: theme('colors.surface.textDark');
+  @apply w-full rounded-xl px-4 py-3 text-sm placeholder-slate-400 focus:outline-none transition-all;
+}
+
+.premium-input:focus {
+  border-color: theme('colors.primary.DEFAULT');
+  box-shadow: 0 0 0 1px theme('colors.primary.DEFAULT');
+}
+
+.dark .premium-input {
+  background-color: theme('colors.surface.darkBg');
+  border-color: theme('colors.surface.borderDark');
+  color: theme('colors.slate.200');
+  @apply placeholder-slate-600;
+}
+
+.dark .premium-input:focus {
+  border-color: theme('colors.secondary.DEFAULT');
+  box-shadow: 0 0 0 1px theme('colors.secondary.DEFAULT');
+}
+
+.premium-select {
+  background-color: theme('colors.white');
+  border: 1px solid theme('colors.surface.borderLight');
+  color: theme('colors.surface.textDark');
+  @apply w-full rounded-xl px-4 py-3 text-sm focus:outline-none transition-all;
+}
+
+.premium-select:focus {
+  border-color: theme('colors.primary.DEFAULT');
+}
+
+.dark .premium-select {
+  background-color: theme('colors.surface.darkBg');
+  border-color: theme('colors.surface.borderDark');
+  color: theme('colors.slate.200');
+}
+
+.dark .premium-select:focus {
+  border-color: theme('colors.secondary.DEFAULT');
+}
+
+/* Action button configurations */
+.btn-primary {
+  background-color: theme('colors.primary.DEFAULT');
+  color: theme('colors.white');
+  box-shadow: theme('boxShadow.sm-premium');
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-150 active:scale-[0.98];
+}
+.btn-primary:hover {
+  background-color: theme('colors.primary.hover');
+}
+
+.btn-secondary {
+  background-color: theme('colors.secondary.DEFAULT');
+  color: theme('colors.primary.dark');
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-150 active:scale-[0.98];
+}
+.btn-secondary:hover {
+  background-color: theme('colors.secondary.dark');
+}
+.dark .btn-secondary {
+  background-color: theme('colors.slate.800');
+  color: theme('colors.slate.200');
+}
+.dark .btn-secondary:hover {
+  background-color: theme('colors.slate.700');
+}
+
+.btn-outline {
+  border: 1px solid theme('colors.surface.borderLight');
+  background-color: theme('colors.white');
+  color: theme('colors.slate.700');
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-150 active:scale-[0.98];
+}
+.btn-outline:hover {
+  background-color: theme('colors.slate.50');
+}
+.dark .btn-outline {
+  border-color: theme('colors.surface.borderDark');
+  background-color: theme('colors.surface.darkBg');
+  color: theme('colors.slate.300');
+}
+.dark .btn-outline:hover {
+  background-color: theme('colors.slate.900');
+}
+
+/* Score dial SVG animations */
+@keyframes scoreDash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.score-ring-path {
+  stroke-dasharray: 283;
+  stroke-dashoffset: 283;
+  animation: scoreDash 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
